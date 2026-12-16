@@ -1,24 +1,20 @@
 name: Build Windows EXE
-
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: windows-latest
-
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install pyinstaller sv-ttk
-
       - name: Build exe
         run: |
           pyinstaller --noconfirm --clean --onefile --windowed --uac-admin `
@@ -27,7 +23,6 @@ jobs:
             --exclude-module PIL --exclude-module unittest --exclude-module email `
             --exclude-module http --exclude-module xml --exclude-module pydoc `
             --name "Tablet Manager" "Tablet Mode.py"
-
       - uses: actions/upload-artifact@v4
         with:
           name: Tablet-Manager
